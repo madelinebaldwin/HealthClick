@@ -1,0 +1,575 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #222222;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: #506067;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  color: #222222;
+  line-height: 1.15;
+}
+
+h2,
+h3,
+h4 {
+  color: #222222;
+}
+
+.panel,
+.box,
+.hero,
+.card,
+.mini-card,
+.schedule-panel,
+.summary-card,
+.profile-card,
+.auth-box,
+.doctor,
+.service,
+.faq,
+.notice,
+.vm div,
+.about-text,
+.planner-calendar,
+.planner-editor,
+.table-wrap,
+.users-table,
+.appointment-table,
+.doctor-availability-card,
+.analytics-panel,
+.analytics-kpis div,
+.role-analytics div,
+.profile-header,
+.profile-summary {
+  background: #ffffff;
+  border: 5px solid #05668d;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.box,
+.panel,
+.card,
+.profile-section {
+  padding: 24px;
+}
+
+.box p,
+.card p,
+.profile-header p,
+.profile-section-header p,
+.auth-copy,
+.page {
+  color: #555555;
+  line-height: 1.55;
+}
+
+.btn,
+.book,
+.logout,
+.blue-btn,
+.done,
+.primary-action,
+.success-button,
+.profile-dashboard-link,
+.dashboard-actions button,
+.role-form button,
+.table-status-form button,
+.patient-actions button,
+.account-form button,
+.account-actions button,
+.appointment-month-filter button,
+.btn-view,
+.quick-btn,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  color: #ffffff;
+  background: #05668d;
+  border: 0;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.btn:hover,
+.book:hover,
+.logout:hover,
+.blue-btn:hover,
+.done:hover,
+.primary-action:hover,
+.success-button:hover,
+.profile-dashboard-link:hover,
+.dashboard-actions button:hover,
+.role-form button:hover,
+.table-status-form button:hover,
+.patient-actions button:hover,
+.account-form button:hover,
+.account-actions button:hover,
+.appointment-month-filter button:hover,
+.btn-view:hover,
+.quick-btn:hover,
+button:hover {
+  background: #05668d;
+  text-decoration: none;
+}
+
+.secondary-action,
+.back,
+.dashboard-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 14px;
+  color: #0077b6;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.secondary-action:hover,
+.back:hover,
+.dashboard-actions a:hover {
+  background: #e0fbfc;
+  text-decoration: none;
+}
+
+input,
+select,
+textarea,
+.users-table input,
+.users-table select,
+.account-form input,
+.account-form select,
+.role-form input,
+.reschedule-form input,
+.reschedule-form select,
+.form-group input,
+.doctor-filter-form input,
+.doctor-filter-form select {
+  max-width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  color: #222222;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #05668d;
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.18);
+  outline: none;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.password-rules {
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.password-rules li {
+  margin: 3px 0;
+  color: #b42318;
+}
+
+.password-rules li::before {
+  content: "X";
+  display: inline-block;
+  width: 18px;
+}
+
+.password-rules li.is-valid {
+  color: #167a34;
+}
+
+.password-rules li.is-valid::before {
+  content: "✓";
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  z-index: 1;
+  display: grid;
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  place-items: center;
+  color: #000000;
+  background: transparent;
+  border: 0;
+  transform: translateY(-50%);
+}
+
+.password-toggle svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.password-toggle.is-visible .eye-slash {
+  display: none;
+}
+
+.account-form .password-toggle,
+.account-form .password-toggle:hover {
+  display: grid;
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  place-items: center;
+  background: transparent;
+}
+
+.status {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  color: #155724;
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.error,
+.form-error {
+  color: #9b1c1c;
+  font-weight: 700;
+}
+
+.danger-action,
+.danger-submit,
+.danger-button,
+.account-actions .danger-action,
+.patient-actions .danger-button {
+  background: #dc3545;
+}
+
+.danger-action:hover,
+.danger-submit:hover,
+.danger-button:hover,
+.account-actions .danger-action:hover,
+.patient-actions .danger-button:hover {
+  background: #bb2d3b;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+.users-table,
+.appointment-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0;
+  border-radius: 0;
+}
+
+.users-table th,
+.users-table td,
+.appointment-table th,
+.appointment-table td {
+  padding: 10px;
+  border-bottom: 1px solid #dddddd;
+  text-align: left;
+  vertical-align: top;
+}
+
+.users-table th,
+.appointment-table th {
+  color: #222222;
+  background: #f2f2f2;
+  font-size: 13px;
+  text-transform: none;
+}
+
+.users-table tr:last-child td,
+.appointment-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.status-pill,
+.availability-pill,
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-pending,
+.pending {
+  color: #7a5a00;
+  background: #fff4cc;
+}
+
+.status-approved,
+.status-completed,
+.completed {
+  color: #106b3d;
+  background: #dff5ea;
+}
+
+.status-rejected,
+.status-cancelled,
+.cancelled {
+  color: #9b1c1c;
+  background: #ffe2e2;
+}
+
+.status-checked-in,
+.confirmed {
+  color: #05668d;
+  background: #dbeafe;
+}
+
+.muted-text,
+.activity-item small,
+.reminder-item small {
+  color: #666666;
+}
+
+.grid-actions,
+.dashboard-actions,
+.dashboard-nav-links,
+.table-actions,
+.account-actions,
+.table-status-form,
+.patient-actions,
+.reschedule-form,
+.planner-actions,
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body {
+  background: #ffffff;
+  color: #173a52;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+
+main,
+.dashboard-main,
+.profile-page,
+.screen,
+.wrapper {
+  position: relative;
+    padding: 5px 10px;
+}
+
+.dashboard-main {
+  background: #ffffff;
+}
+
+a { color: #0b75b8; }
+a:hover { color: #072434; text-decoration: none; }
+
+h1, h2, h3, h4 { color: #173a52; letter-spacing: -0.02em; }
+
+.panel, .box, .hero, .card, .mini-card, .schedule-panel, .summary-card,
+.profile-card, .auth-box, .doctor, .service, .faq, .notice, .vm div,
+.about-text, .planner-calendar, .planner-editor, .table-wrap, .users-table,
+.appointment-table, .doctor-availability-card, .analytics-panel,
+.analytics-kpis div, .role-analytics div, .profile-header, .profile-summary {
+  background: #ffffff;
+  border: 1px solid #d5e3ec;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.box, .panel, .card, .profile-section { padding: 24px; }
+
+.box > :first-child,
+.panel > :first-child,
+.card > :first-child { margin-top: 0; }
+
+.box > :last-child,
+.panel > :last-child,
+.card > :last-child { margin-bottom: 0; }
+
+.btn, .book, .logout, .blue-btn, .done, .primary-action, .success-button,
+.profile-dashboard-link, .dashboard-actions button, .role-form button,
+.table-status-form button, .patient-actions button, .account-form button,
+.account-actions button, .appointment-month-filter button, .btn-view, .quick-btn, button {
+  min-height: 42px;
+  padding: 0 16px;
+  background: #0b75b8;
+  border-radius: 8px;
+  box-shadow: none;
+  transition: none;
+}
+
+.btn:hover, .book:hover, .logout:hover, .blue-btn:hover, .done:hover, .primary-action:hover,
+.success-button:hover, .profile-dashboard-link:hover, .dashboard-actions button:hover,
+.role-form button:hover, .table-status-form button:hover, .patient-actions button:hover,
+.account-form button:hover, .account-actions button:hover, .appointment-month-filter button:hover,
+.btn-view:hover, .quick-btn:hover, button:hover {
+  background: #072434;
+  box-shadow: none;
+  transform: none;
+}
+
+.secondary-action, .back, .dashboard-actions a {
+  color: #0b75b8;
+  background: #f1f8fc;
+  border-color: #bfd9e7;
+  border-radius: 8px;
+}
+
+input, select, textarea, .users-table input, .users-table select, .account-form input,
+.account-form select, .role-form input, .reschedule-form input, .reschedule-form select,
+.form-group input, .doctor-filter-form input, .doctor-filter-form select {
+  min-height: 42px;
+  border-color: #c7dbe6;
+  border-radius: 8px;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #0b75b8;
+  box-shadow: 0 0 0 3px rgba(8, 119, 178, 0.14);
+}
+
+.users-table th, .appointment-table th { color: #275066; background: #eaf5fa; }
+.users-table th, .users-table td, .appointment-table th, .appointment-table td { padding: 13px 14px; border-color: #d5e3ec; }
+.users-table tbody tr:nth-child(even), .appointment-table tbody tr:nth-child(even) { background: #f8fbfd; }
+.users-table tbody tr:hover, .appointment-table tbody tr:hover { background: #f0f8fc; }
+
+@media (max-width: 560px) {
+  .box, .panel, .card, .profile-section { padding: 18px; }
+}
+
+.password-toggle,
+.password-toggle:hover,
+.password-toggle:active,
+.password-toggle:focus {
+  color: #075985 !important;
+  background: #f1f8fc !important;
+  border: 1px solid #bedfeb !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transition: none !important;
+  transform: translateY(-50%) !important;
+}
+
+.password-toggle svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  opacity: 1;
+  visibility: visible;
+  stroke-width: 2.1;
+}
+
+.password-toggle:focus-visible {
+  outline: 1px solid #94a3b8;
+  outline-offset: 2px;
+}
+
+
+h1 { font-size: clamp(28px, 3vw, 36px); font-weight: 700; }
+h2 { font-size: clamp(22px, 2vw, 28px); }
+h3 { font-size: 19px; }
+p { color: #62788a; }
+
+.box, .panel, .card, .summary-card, .doctor, .service, .faq, .notice,
+.about-text, .vm div, .analytics-panel, .doctor-availability-card,
+.planner-calendar, .planner-editor, .profile-header, .profile-summary {
+  border-color: #d5e3ec;
+  border-radius: 14px;
+}
+
+.box, .panel, .card, .summary-card, .analytics-panel, .doctor-availability-card,
+.planner-calendar, .planner-editor { background: #ffffff; }
+
+.box, .panel, .card { padding: 24px; }
+.status-pill, .availability-pill, .badge { border-radius: 999px; }
+
+button, .btn, .book, .primary-action, .blue-btn, .success-button {
+  color: #ffffff;
+  background: #0b75b8;
+}
+
+.secondary-action, .back, .dashboard-actions a {
+  color: #075985;
+  background: #f0f8fc;
+  border-color: #bedfeb;
+}
+
+.users-table, .appointment-table { background: #ffffff; }
+.users-table th, .appointment-table th { color: #1f536f; background: #dceff8; border-color: #bedfeb; }
+.users-table td, .appointment-table td { border-color: #d5e3ec; }
+.users-table tbody tr:nth-child(even), .appointment-table tbody tr:nth-child(even) { background: #f8fcfe; }
+
+@media (max-width: 560px) {
+  .box, .panel, .card { padding: 18px; }
+}

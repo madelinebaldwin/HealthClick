@@ -1,0 +1,172 @@
+@import url("base.css");
+
+/* Authentication styles: login, registration, password reset, and validation rules. */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #0f2535;
+}
+
+.screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-box {
+  width: min(430px, 100%);
+  padding: 30px;
+}
+
+.verify-email-box {
+  background: #e9f8ee;
+  border-color: #4da66a;
+}
+
+.verify-email-box form + form { margin-top: 12px; }
+.verify-logout { width: 100%; margin-top: 12px; }
+
+.auth-box form {
+  display: grid;
+  gap: 8px;
+}
+
+.auth-box h1 {
+  margin-bottom: 20px;
+  color: #075d5b;
+  font-size: 28px;
+  text-align: center;
+}
+
+.auth-copy,
+.auth-box p {
+  font-size: 14px;
+}
+
+.auth-copy {
+  margin: -6px 0 20px;
+}
+
+.auth-box p {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.auth-box label {
+  margin: 8px 0 0;
+  color: #32484b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.auth-box input,
+.auth-box select,
+.blue-btn,
+.done,
+.back {
+  width: 100%;
+  min-height: 44px;
+}
+
+.auth-box input,
+.auth-box select {
+  width: 100%;
+  margin: 0;
+}
+
+.password-rules {
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.password-rules li {
+  margin: 3px 0;
+  color: #b42318;
+}
+
+.password-rules li::before {
+  content: "X";
+  display: inline-block;
+  width: 18px;
+}
+
+.password-rules li.is-valid {
+  color: #167a34;
+}
+
+.password-rules li.is-valid::before {
+  content: "✓";
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  display: grid;
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  place-items: center;
+  background: transparent;
+  border: 0;
+}
+
+.password-toggle svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.password-toggle.is-visible .eye-slash {
+  display: none;
+}
+
+.forgot {
+  margin: 2px 0 8px;
+  text-align: right;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.auth-box .blue-btn {
+  margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+  .screen {
+    align-items: start;
+    padding: 18px;
+  }
+
+  .auth-box {
+    padding: 24px 18px;
+  }
+
+  .buttons {
+    grid-template-columns: 1fr;
+  }
+}
