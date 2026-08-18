@@ -43,11 +43,11 @@
 
                 <div class="buttons">
 
-                    <a href="{{ route('login') }}" class="back">
+                    <a href="{{ route('login') }}" class="secondary-button">
                         Back
                     </a>
 
-                    <button type="submit" class="done">
+                    <button type="submit" class="button">
                         Send link
                     </button>
                 </div>

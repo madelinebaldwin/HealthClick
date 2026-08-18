@@ -35,20 +35,25 @@
         </label>
 
         <div class="password-section">
-            <label for="password">Password</label>
-            <div class="password-field">
-                <input id="password" type="password" name="password" autocomplete="new-password" minlength="8"
-                    aria-describedby="password-rules" required>
-                <x-password-toggle target="password" />
+            <div class="password-input-group">
+                <label for="password">Password</label>
+                <div class="password-field">
+                    <input id="password" type="password" name="password" autocomplete="new-password" minlength="8"
+                        aria-describedby="password-rules" required>
+                    <x-password-toggle target="password" />
+                </div>
             </div>
-            <x-password-rules />
 
-            <label for="password_confirmation">Confirm Password</label>
-            <div class="password-field">
-                <input id="password_confirmation" type="password" name="password_confirmation"
-                    autocomplete="new-password" minlength="8" required>
-                <x-password-toggle target="password_confirmation" />
+            <div class="password-input-group">
+                <label for="password_confirmation">Confirm Password</label>
+                <div class="password-field">
+                    <input id="password_confirmation" type="password" name="password_confirmation"
+                        autocomplete="new-password" minlength="8" required>
+                    <x-password-toggle target="password_confirmation" />
+                </div>
             </div>
+
+            <x-password-rules />
         </div>
 
         <div class="admin-create-footer">
@@ -63,7 +68,15 @@
     </form>
 
     <div class="table-wrap">
-        <table class="users-table">
+        <table class="users-table user-records-table">
+            <colgroup>
+                <col class="user-name-column">
+                <col class="user-email-column">
+                <col class="user-role-column">
+                <col class="user-profile-column">
+                <col class="user-photo-column">
+                <col class="user-actions-column">
+            </colgroup>
             <thead>
                 <tr>
                     <th>Name</th>
@@ -113,7 +126,7 @@
                             </div>
                         </td>
 
-                        <td>
+                        <td class="doctor-photo-cell">
                             @if ($user->doctor?->image_url)
                                 <img class="admin-doctor-thumbnail" src="{{ $user->doctor->image_url }}" alt="{{ $user->name }}">
                             @endif
@@ -121,7 +134,7 @@
                                 form="{{ $userFormId }}" aria-label="Update doctor photo for {{ $user->name }}">
                         </td>
 
-                        <td>
+                        <td class="user-actions-cell">
                             <div class="account-actions">
                                 <form method="POST" action="{{ route('admin.users.update', $user) }}" enctype="multipart/form-data"
                                     id="{{ $userFormId }}">

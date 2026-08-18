@@ -22,8 +22,8 @@ class AdminUserController extends Controller
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'role' => ['required', Rule::in([User::ROLE_DOCTOR, User::ROLE_STAFF])],
-            'specialization' => ['nullable', 'required_if:role,' . User::ROLE_DOCTOR, 'string', 'max:255'],
-            'doctor_image' => ['nullable', 'required_if:role,' . User::ROLE_DOCTOR, 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'specialization' => ['nullable', 'required_if:role,'.User::ROLE_DOCTOR, 'string', 'max:255'],
+            'doctor_image' => ['nullable', 'required_if:role,'.User::ROLE_DOCTOR, 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
         $user = User::create([
@@ -34,13 +34,9 @@ class AdminUserController extends Controller
             'is_active' => true,
         ]);
 
-        $image = $request->hasFile('doctor_image')
-            ? $request->file('doctor_image')->store('doctor-images', 'public')
-            : null;
+        $this->syncDoctorProfile($user, $validated['specialization'] ?? null, $this->storeDoctorImage($request));
 
-        $this->syncDoctorProfile($user, $validated['specialization'] ?? null, $image);
-
-        return back()->with('status', ucfirst($user->role) . ' account created successfully.');
+        return back()->with('status', ucfirst($user->role).' account created successfully.');
     }
 
     public function update(Request $request, User $user): RedirectResponse
@@ -50,12 +46,12 @@ class AdminUserController extends Controller
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'confirmed', Rules\Password::defaults()],
             'role' => ['required', Rule::in(User::ROLES)],
-            'specialization' => ['nullable', 'required_if:role,' . User::ROLE_DOCTOR, 'string', 'max:255'],
+            'specialization' => ['nullable', 'required_if:role,'.User::ROLE_DOCTOR, 'string', 'max:255'],
             'doctor_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
         if ($validated['role'] === User::ROLE_ADMIN && $validated['email'] !== User::ADMIN_EMAIL) {
-            return back()->with('status', 'Only ' . User::ADMIN_EMAIL . ' can be assigned the administrator role.');
+            return back()->with('status', 'Only '.User::ADMIN_EMAIL.' can be assigned the administrator role.');
         }
 
         if ($user->email === User::ADMIN_EMAIL && ($validated['email'] !== User::ADMIN_EMAIL || $validated['role'] !== User::ROLE_ADMIN)) {
@@ -73,11 +69,7 @@ class AdminUserController extends Controller
         }
 
         $user->update($updates);
-        $image = $request->hasFile('doctor_image')
-            ? $request->file('doctor_image')->store('doctor-images', 'public')
-            : null;
-
-        $this->syncDoctorProfile($user, $validated['specialization'] ?? null, $image);
+        $this->syncDoctorProfile($user, $validated['specialization'] ?? null, $this->storeDoctorImage($request));
 
         return back()->with('status', 'User account updated.');
     }
@@ -127,5 +119,10 @@ class AdminUserController extends Controller
             'specialization' => $specialization ?: $doctor->specialization ?: 'Doctor',
             'image' => $image ?? $doctor->image,
         ])->save();
+    }
+
+    private function storeDoctorImage(Request $request): ?string
+    {
+        return $request->file('doctor_image')?->store('doctor-images', 'public');
     }
 }

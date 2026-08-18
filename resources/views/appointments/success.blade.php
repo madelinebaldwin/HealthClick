@@ -1,63 +1,15 @@
-<!DOCTYPE html>
+@extends('layouts.app')
 
-<html>
+@push('styles')
+<link rel="stylesheet" href="{{ asset('css/appointment-booking.css') }}">
+@endpush
 
-<head>
-
-    <title>Appointment Submitted</title>
-
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-
-    <link rel="stylesheet" href="{{ asset('css/appointment-booking.css') }}">
-
-</head>
-
-<body>
-
-    <div class="wrapper success-wrapper">
-
-        <div class="main success-page">
-
-            <div class="success-box">
-
-                <h1>
-
-                    Appointment Submitted Successfully!
-
-                </h1>
-
-                <p>
-
-                    Thank you for booking your appointment with HealthClick.
-
-                </p>
-
-                <p>
-
-                    Your appointment is approved and confirmed automatically.
-
-                    You can view the confirmed schedule from your dashboard.
-
-                </p>
-
-                <a href="{{ route('patient.dashboard') }}">
-
-                    <button>
-
-                        Return to Dashboard
-
-                    </button>
-
-                </a>
-
-            </div>
-
+@section('content')
+    <div class="container">
+        <div class="box success-box">
+            <h1>Appointment Submitted Successfully!</h1>
+            <p>Thank you for booking your appointment with HealthClick.</p>
+            <p>Your appointment is approved and confirmed automatically. You can view the confirmed schedule from your dashboard.</p>
         </div>
-
     </div>
-
-</body>
-
-</html>
+@endsection

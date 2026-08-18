@@ -17,7 +17,7 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token', 'email_verification_otp'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
-    /** @use HasFactory<UserFactory> */
+
     use HasFactory, Notifiable;
 
     public const ROLE_PATIENT = 'patient';
@@ -44,11 +44,11 @@ class User extends Authenticatable implements MustVerifyEmail
         };
     }
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+
+
+
+
+
     protected function casts(): array
     {
         return [

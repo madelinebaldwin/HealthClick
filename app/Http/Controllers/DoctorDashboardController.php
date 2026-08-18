@@ -85,7 +85,7 @@ class DoctorDashboardController extends Controller
             DoctorScheduleSlot::updateOrCreate(['doctor_id' => $doctor->id, 'date' => $date, 'time' => $databaseTime], ['is_available' => $enabledSlots->contains($time), 'max_patients' => $existingSlot?->max_patients ?? 1]);
         }
 
-        return redirect()->route('doctor.dashboard', ['planner_date' => $date])->with('status', 'Schedule planner saved.');
+        return redirect()->route('doctor.schedule', ['planner_date' => $date])->with('status', 'Schedule planner saved.');
     }
 
     private function authorizeAppointment(Appointment $appointment): void

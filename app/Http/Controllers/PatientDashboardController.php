@@ -4,22 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Models\Appointment;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 
 class PatientDashboardController extends Controller
 {
     public function index(?string $section = null)
     {
-        $appointments = Appointment::with('doctor')
-            ->where('user_id', auth()->id())
-            ->whereNotIn('status', ['Cancelled', 'Completed'])
+        $appointments = $this->appointments()
             ->latest('date')
             ->latest('time')
             ->get();
 
         return view('dashboard.patient', [
             'appointments' => $appointments,
-            'appointmentReminders' => Appointment::with('doctor')
-                ->where('user_id', auth()->id())
+            'appointmentReminders' => $this->appointments()
                 ->whereDate('date', '>=', Carbon::today())
                 ->whereNotIn('status', ['Cancelled', 'Completed'])
                 ->orderBy('date')
@@ -28,5 +26,12 @@ class PatientDashboardController extends Controller
                 ->get(),
             'section' => $section,
         ]);
+    }
+
+    private function appointments(): Builder
+    {
+        return Appointment::with('doctor')
+            ->where('user_id', auth()->id())
+            ->whereNotIn('status', ['Cancelled', 'Completed']);
     }
 }

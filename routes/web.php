@@ -23,7 +23,6 @@ require __DIR__ . '/auth.php';
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::get('/dashboard', function () {
         return redirect()->route(auth()->user()->dashboardRoute());
@@ -119,6 +118,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::patch('/appointments/{appointment}/cancel', [AppointmentController::class, 'cancel'])
             ->name('appointments.cancel');
+
+        Route::get('/appointments/{appointment}/reschedule-times', [AppointmentController::class, 'rescheduleTimes'])
+            ->name('appointments.reschedule-times');
 
         Route::patch('/appointments/{appointment}/reschedule', [AppointmentController::class, 'reschedule'])
             ->name('appointments.reschedule');

@@ -11,11 +11,6 @@
         </div>
 
         <div class="summary-card">
-            <span>Pending Appointments</span>
-            <strong>{{ $operationalSummary['pendingAppointments'] }}</strong>
-        </div>
-
-        <div class="summary-card">
             <span>User Accounts</span>
             <strong>{{ $operationalSummary['totalUsers'] }}</strong>
         </div>
@@ -75,8 +70,8 @@
 
                 <div class="trend-chart">
                     @foreach ($analytics['monthlyTrend'] as $month)
-                        <div class="trend-item">
-                            <div class="trend-bar">
+                        <div @class(['trend-item', 'has-appointments' => $month['count'] > 0])>
+                            <div class="trend-bar" aria-label="{{ $month['label'] }}: {{ $month['count'] }} appointments">
                                 <span style="height: {{ $month['count'] > 0 ? max($month['percent'], 4) : 0 }}%;"></span>
                             </div>
                             <strong>{{ $month['count'] }}</strong>
@@ -137,7 +132,7 @@
                 <div class="doctor-availability-card">
                     <div class="doctor-availability-photo">
                         @if ($doctor->image_url)
-                            <img src="{{ $doctor->image_url }}" alt="{{ $doctor->name }}">
+                            <img class="doctor-photo" src="{{ $doctor->image_url }}" alt="{{ $doctor->name }}">
                         @else
                             <span>{{ strtoupper(substr($doctor->name, 0, 1)) }}</span>
                         @endif

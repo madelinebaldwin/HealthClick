@@ -21,7 +21,7 @@ class ResetPasswordNotification extends ResetPassword
                 'token' => $this->token,
                 'email' => $notifiable->email,
             ], false)))
-            ->line('This password reset link will expire in 60 minutes.')
+            ->line('This will expires in a couple of minutes.')
             ->line('If you did not request a password reset, no changes will be made to your account.')
             ->salutation('Thank you,' . "\n" . 'HealthClick Healthcare Center');
     }

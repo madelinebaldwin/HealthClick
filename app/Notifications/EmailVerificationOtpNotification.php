@@ -10,9 +10,7 @@ class EmailVerificationOtpNotification extends Notification
 {
     use Queueable;
 
-    public function __construct(public readonly string $code)
-    {
-    }
+    public function __construct(public readonly string $code) {}
 
     public function via(object $notifiable): array
     {
@@ -23,10 +21,10 @@ class EmailVerificationOtpNotification extends Notification
     {
         return (new MailMessage)
             ->subject('Your HealthClick email verification code')
-            ->greeting('Hello '.$notifiable->name.',')
+            ->greeting('Hello ' . $notifiable->name . ',')
             ->line('Use this one-time code to verify your HealthClick email address:')
             ->line($this->code)
-            ->line('This code expires in 10 minutes. Never share it with anyone.')
+            ->line('Make sure you save the code since it will expires in a couple of minutes. Never share it with anyone.')
             ->line('If you did not create this account, you can ignore this email.');
     }
 }

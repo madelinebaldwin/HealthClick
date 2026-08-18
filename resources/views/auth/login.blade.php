@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="stylesheet" href="{{ asset('css/authentication.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/password-controls.css') }}">
 </head>
 
 <body>
@@ -49,7 +50,7 @@
                     </a>
                 </div>
 
-                <button type="submit" class="blue-btn">
+                <button type="submit" class="button">
                     Login
                 </button>
 

@@ -1,114 +1,727 @@
 @import url("base.css");
 
-/* Dashboard styles: shared authenticated layout, navigation, profile, tables, forms, and role content. */
-main, .dashboard-topbar, .profile-page { width: min(1120px, 100%); margin: 0 auto; }
-main { padding: 24px; }
-h1 { margin: 0 0 18px; font-size: 30px; }
+.dashboard-shell {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    min-height: 100vh;
+}
+.dashboard-sidebar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-direction: column;
+    padding: 20px 14px;
+    overflow-y: auto;
+    background: #075d5b;
+}
+.dashboard-brand {
+    display: block;
+    margin: 0 8px 20px;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.dashboard-nav-links {
+    display: grid;
+    gap: 4px;
+}
+.dashboard-nav-links a,
+.dashboard-actions a,
+.dashboard-actions button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+}
+.dashboard-nav-links a:hover,
+.dashboard-nav-links a.active {
+    color: #fff;
+    background: #148c88;
+}
+.dashboard-actions {
+    margin-top: auto;
+    display: grid;
+    gap: 6px;
+}
+.dashboard-actions a {
+    color: #075d5b;
+    background: #fff;
+}
+.dashboard-actions button {
+    color: #fff;
+    background: #148c88;
+}
+.dashboard-main {
+    display: grid;
+    width: 100%;
+    max-width: 1260px;
+    padding: 30px;
+    align-content: start;
+    gap: 24px;
+}
+.dashboard-main > h1,
+.dashboard > h1 {
+    margin-bottom: 22px;
+}
+.dashboard {
+    display: grid;
+    gap: 18px;
+}
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+.summary-card {
+    min-height: 110px;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-top: 3px solid #148c88;
+    border-radius: 6px;
+}
+.summary-card span,
+.analytics-kpis span,
+.role-analytics span {
+    display: block;
+    color: #666;
+    font-size: 13px;
+}
+.summary-card strong,
+.analytics-kpis strong,
+.role-analytics strong {
+    display: block;
+    margin-top: 8px;
+    color: #075d5b;
+    font-size: 28px;
+}
+.box {
+    margin: 0;
+}
+.box h3 {
+    margin-bottom: 5px;
+}
+.book-appointment-card {
+    border-left: 4px solid #148c88;
+}
+.table-actions,
+.patient-actions,
+.planner-actions,
+.form-actions,
+.appointment-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.status-pill,
+.availability-pill {
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 8px;
+    color: #075d5b;
+    background: #f7f9fa;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.planner-layout {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.9fr) minmax(0, 1.1fr);
+    gap: 16px;
+}
+.planner-calendar,
+.planner-editor {
+    padding: 16px;
+}
+.planner-month,
+.schedule-row,
+.doctor-availability-heading,
+.doctor-availability-count {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+}
+.planner-weekdays,
+.planner-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+.planner-weekdays span {
+    color: #666;
+    font-size: 12px;
+    text-align: center;
+}
+.planner-day {
+    display: grid;
+    min-height: 36px;
+    place-items: center;
+    color: #333;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.planner-day.today {
+    background: #e8f3f2;
+}
+.planner-day.active {
+    color: #fff;
+    background: #148c88;
+}
+.planner-day-disabled {
+    color: #aaa;
+}
 
-.dashboard-shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; background: #dfeef6; }
-.dashboard-sidebar { display: flex; position: sticky; top: 0; width: 264px; height: 100vh; flex-direction: column; gap: 24px; padding: 26px 16px; background: #075985; border-right: 1px solid #06486c; }
-.dashboard-nav, .dashboard-nav-inner { min-width: 0; }
-.dashboard-nav-inner { display: grid; gap: 28px; }
-.dashboard-brand { color: #ffffff; font-size: 20px; font-weight: 700; letter-spacing: -.03em; }
-.dashboard-nav-links, .dashboard-actions { display: grid; gap: 6px; }
-.dashboard-nav-links a, .dashboard-actions a, .dashboard-actions button { display: inline-flex; align-items: center; width: 100%; min-height: 42px; padding: 0 12px; border-radius: 8px; }
-.dashboard-nav-links a, .dashboard-sidebar .dashboard-actions a { color: #d7e8f1; font-weight: 600; }
-.dashboard-nav-links a.active, .dashboard-nav-links a:hover { color: #ffffff; background: #0b75b8; }
-.dashboard-actions { margin-top: auto; }
-.dashboard-actions form { width: 100%; }
-.dashboard-sidebar .dashboard-actions a { color: #075985; background: #eaf5fa; border-color: #bedfeb; }
-.dashboard-sidebar .dashboard-actions button { background: #d9534f; }
 
-.dashboard-main { width: min(1240px, 100%); min-height: 100vh; margin: 0 auto; padding: 32px; background: #173a52; }
-.dashboard-main > h1, .dashboard-main .dashboard > h1 { margin-bottom: 26px; color: #ffffff; font-size: clamp(28px, 3vw, 36px); font-weight: 700; }
-.dashboard-main .box { margin-bottom: 22px; color: #173a52;}
-.dashboard-main .box h3 { color: #0b75b8; font-size: 19px; }
-.dashboard, .activity-list, .reminder-list, .profile-form { display: grid; gap: 12px; }
-.box { margin: 0 0 18px; }
-.box h3 { margin: 0 0 14px; }
-.table-wrap { overflow-x: auto; border-radius: 12px; box-shadow: none; }
-.users-table th, .appointment-table th { font-size: 12px; letter-spacing: .03em; text-transform: uppercase; }
+.schedule-planner {
+    display: grid;
+    gap: 20px;
+}
+.schedule-planner .appointment-planner-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px;
+}
+.schedule-planner .planner-calendar,
+.schedule-planner .planner-editor {
+    padding: 16px;
+}
+.schedule-planner .appointment-slot-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.schedule-planner .schedule-slot-row {
+    min-height: 48px;
+    padding: 10px 12px;
+}
 
-.profile-page { padding: 0 0 40px; }
-.profile-header, .profile-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.profile-header { margin-bottom: 18px; padding: 26px; }
-.profile-eyebrow, .link-button { color: #0b75b8; }
-.profile-eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; }
-.profile-summary { display: flex; align-items: center; gap: 12px; min-width: 260px; padding: 14px; background: #f8fbfd; box-shadow: none; }
-.profile-avatar { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; color: #ffffff; background: #0b75b8; border-radius: 50%; font-weight: 700; }
-.profile-section-header { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #d5e3ec; }
-.profile-note, .warning-text, .delete-confirmation { padding: 12px; border-radius: 8px; }
-.profile-note { color: #6b4d10; background: #fff8e4; border: 1px solid #f0d58d; }
-.warning-text { color: #7e1f1f; background: #fff1f1; border: 1px solid #f0b8b8; }
-.delete-confirmation { background: #fff8f8; border: 1px solid #f1c7c7; }
+.schedule-calendar,
+.schedule-time-panel {
+    border: 1px solid #ddd;
+    border-radius: var(--radius);
+}
 
+.schedule-calendar .planner-month {
+    margin-bottom: 16px;
+}
+
+.schedule-calendar .planner-day {
+    border-radius: 4px;
+}
+
+.schedule-slot-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 12px 14px;
+    cursor: pointer;
+}
+
+.schedule-slot-row:has(input:checked) {
+    border-color: #148c88;
+    background: #e8f3f2;
+}
+
+.schedule-slot-row small {
+    padding: 3px 8px;
+    color: #075d5b;
+    background: #f7f9fa;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.slot-list,
+.activity-list,
+.reminder-list {
+    display: grid;
+    gap: 8px;
+}
+.slot-row,
+.activity-item,
+.reminder-item {
+    padding: 11px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.slot-row span {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.upcoming-appointments {
+    margin-top: 4px;
+}
+.analytics-kpis,
+.analytics-grid,
+.role-analytics,
+.doctor-availability-grid,
+.account-form,
+.role-form,
+.appointment-month-filter {
+    display: grid;
+    gap: 14px;
+}
+.analytics-kpis {
+    grid-template-columns: repeat(3, 1fr);
+    margin: 16px 0;
+}
+.role-analytics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.analytics-kpis > div,
+.role-analytics > div {
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.analytics-panel {
+    padding: 16px;
+}
+.analytics-list {
+    display: grid;
+    gap: 12px;
+}
+.analytics-row > div:first-child {
+    display: flex;
+    justify-content: space-between;
+}
+.bar-track {
+    height: 8px;
+    overflow: hidden;
+    background: #f7f9fa;
+    border-radius: 4px;
+}
+.bar-track span,
+.trend-bar span {
+    display: block;
+    height: 100%;
+    background: #075d5b;
+}
+.trend-chart {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    min-height: 160px;
+    align-items: end;
+    gap: 8px;
+}
+.trend-item {
+    display: grid;
+    gap: 5px;
+    text-align: center;
+    font-size: 12px;
+}
+.trend-item strong {
+    color: #075d5b;
+}
+.trend-bar {
+    display: flex;
+    height: 100px;
+    align-items: end;
+    background: #f7f9fa;
+    border-radius: 4px 4px 0 0;
+}
+.trend-bar span {
+    height: 0;
+    background: transparent;
+    opacity: 1;
+    border-radius: 4px 4px 0 0;
+    transition: height 180ms ease-out, opacity 180ms ease-out;
+}
+.trend-item.has-appointments .trend-bar span {
+    background: #075d5b;
+}
+.trend-item.has-appointments .trend-bar {
+    background: #075d5b;
+}
+.doctor-availability-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+.doctor-availability-card {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    padding: 14px;
+}
+.doctor-availability-photo {
+    display: grid;
+    width: 120px;
+    height: 120px;
+    place-items: center;
+    overflow: hidden;
+    color: #fff;
+    background: #148c88;
+    border-radius: 6px;
+    font-weight: 700;
+}
+.doctor-availability-photo .doctor-photo {
+    width: 120px;
+    height: 120px;
+    margin: 0;
+    object-fit: cover;
+    border-radius: 6px;
+}
+.admin-doctor-thumbnail {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+.users-table .doctor-photo-cell {
+    width: 150px;
+}
+.users-table .user-actions-cell {
+    width: 112px;
+}
+.users-table .doctor-photo-cell input[type="file"] {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    font-size: 12px;
+}
+.users-table .account-actions {
+    display: grid;
+    gap: 8px;
+}
+.users-table .account-actions form,
+.users-table .account-actions button {
+    width: 100%;
+}
+.users-table .patient-actions {
+    display: grid;
+    gap: 8px;
+    justify-items: stretch;
+}
+.users-table .reschedule-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: center;
+}
+.users-table .reschedule-form input,
+.users-table .reschedule-form select,
+.users-table .reschedule-form button,
+.users-table .patient-actions > form > button {
+    min-height: 42px;
+    margin: 0;
+}
+.users-table .reschedule-form button,
+.users-table .patient-actions > form > button {
+    width: 100%;
+}
+.users-table .reschedule-form button {
+    grid-column: 1 / -1;
+}
+.users-table .reschedule-form input,
+.users-table .reschedule-form select {
+    min-width: 0;
+}
+.appointment-table .action-cell {
+    width: 26%;
+}
+.account-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.admin-account-form {
+    margin: 16px 0 20px;
+    padding: 16px;
+    background: #f7f9fa;
+    border: 1px solid #ddd;
+    border-radius: var(--radius);
+    align-items: start;
+    gap: 16px;
+}
+.password-section {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+.password-input-group {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+.password-input-group .password-field,
+.password-input-group input {
+    min-height: 42px;
+}
+.admin-account-form .password-rules {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 18px;
+    margin: 0;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.user-records-table .user-name-column {
+    width: 18%;
+}
+.user-records-table .user-email-column {
+    width: 22%;
+}
+.user-records-table .user-role-column {
+    width: 11%;
+}
+.user-records-table .user-profile-column {
+    width: 20%;
+}
+.user-records-table .user-photo-column {
+    width: 17%;
+}
+.user-records-table .user-actions-column {
+    width: 12%;
+}
+.user-records-table td {
+    vertical-align: top;
+}
+.user-records-table td input,
+.user-records-table td select {
+    min-width: 0;
+}
+.admin-create-footer {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 2px;
+}
+.admin-create-footer button {
+    min-width: 150px;
+}
+.admin-photo-field {
+    min-width: 0;
+    margin: 0;
+}
+.admin-photo-field input[type="file"] {
+    display: block;
+    max-width: 100%;
+    margin-top: 6px;
+    font-size: 13px;
+}
+.admin-photo-field small {
+    display: block;
+    margin-top: 4px;
+    color: #666;
+    font-weight: 400;
+}
+.role-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+}
+.profile-page {
+    display: grid;
+    gap: 18px;
+    max-width: 900px;
+}
+.profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px;
+}
+.profile-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #666;
+}
+.profile-summary span {
+    display: block;
+    font-size: 13px;
+}
+.profile-avatar {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    color: #fff;
+    background: #148c88;
+    border-radius: 50%;
+    font-weight: 700;
+}
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+.profile-card {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+.profile-section {
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+}
+.profile-form {
+    display: grid;
+    gap: 12px;
+}
+.form-actions {
+    margin-top: 6px;
+}
 @media (max-width: 860px) {
-  .dashboard-shell { display: block; }
-  .dashboard-sidebar { position: static; width: auto; height: auto; padding: 16px 20px; border-right: 0; border-bottom: 1px solid #17445c; }
-  .dashboard-nav-inner { gap: 12px; }
-  .dashboard-nav-links, .dashboard-actions { display: flex; flex-wrap: wrap; }
-  .dashboard-nav-links a, .dashboard-actions a, .dashboard-actions button { width: auto; }
-  .dashboard-actions { margin-top: 0; }
-  .dashboard-main { padding: 24px 20px; }
-  .profile-header { align-items: stretch; flex-direction: column; }
-  .profile-summary { min-width: 0; }
+    .dashboard-shell {
+        display: block;
+    }
+    .dashboard-sidebar {
+        position: static;
+        height: auto;
+        padding: 14px;
+    }
+    .dashboard-brand {
+        margin-bottom: 12px;
+    }
+    .dashboard-nav-links,
+    .dashboard-actions {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .dashboard-nav-links a,
+    .dashboard-actions a,
+    .dashboard-actions button {
+        width: auto;
+    }
+    .dashboard-actions {
+        margin-top: 12px;
+    }
+    .dashboard-main {
+        padding: 22px 16px;
+    }
+    .planner-layout,
+    .schedule-planner .appointment-planner-layout,
+    .analytics-grid,
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+    .profile-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .role-form,
+    .account-form {
+        grid-template-columns: 1fr;
+    }
+    .password-section {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+    }
+    .admin-account-form .password-rules {
+        grid-template-columns: 1fr;
+    }
+    .admin-create-footer {
+        grid-column: auto;
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .admin-create-footer button {
+        width: 100%;
+    }
+    .analytics-kpis {
+        grid-template-columns: 1fr 1fr;
+    }
+    .role-analytics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .users-table .reschedule-form {
+        grid-template-columns: 1fr;
+    }
+    .users-table .reschedule-form button {
+        grid-column: auto;
+    }
 }
-
-@media (max-width: 560px) {
-  main { padding: 18px; }
-  h1 { font-size: 26px; }
-  .box, .profile-section, .profile-header { padding: 18px; }
+@media (max-width: 500px) {
+    .analytics-kpis {
+        grid-template-columns: 1fr;
+    }
+    .table-actions,
+    .appointment-detail-actions {
+        align-items: stretch;
+    }
+    .table-actions a,
+    .table-actions button,
+    .appointment-detail-actions a,
+    .appointment-detail-actions button {
+        width: 100%;
+    }
 }
-
-/* Role dashboard content styles (kept together for one-file editing). */
-.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 22px; }
-.summary-card { display: grid; min-height: 128px; gap: 8px; padding: 22px; align-content: center; border-top: 4px solid #0b75b8; background: #ffffff; box-shadow: none; }
-.summary-card span, .analytics-kpis span, .role-analytics span { color: #62788a; font-size: 13px; font-weight: 700; }
-.summary-card strong, .analytics-kpis strong, .role-analytics strong { color: #0b75b8; font-size: 30px; }
-.table-status-form, .table-actions, .patient-actions, .reschedule-form, .planner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-/* Doctor */
-.planner-layout { display: grid; grid-template-columns: minmax(260px, .9fr) minmax(320px, 1.1fr); gap: 16px; align-items: start; margin-top: 18px; }
-.planner-calendar, .planner-editor { padding: 16px; box-shadow: none; }
-.planner-month { display: flex; justify-content: space-between; margin-bottom: 14px; }
-.planner-weekdays, .planner-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-.planner-weekdays span { color: #62788a; font-size: 12px; text-align: center; }
-.planner-day { display: flex; aspect-ratio: 1; align-items: center; justify-content: center; color: #173a52; border-radius: 50%; font-weight: 600; }
-.planner-day.today { background: #eaf5fa; }.planner-day.active { color: #fff; background: #0b75b8; }
-.slot-list { display: grid; max-height: 430px; gap: 8px; overflow-y: auto; }
-.slot-row { padding: 10px; border: 1px solid #d5e3ec; border-radius: 8px; }.slot-row span { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
-.upcoming-appointments { margin-top: 22px; }.activity-item, .reminder-item { padding: 14px; background: #fff; border: 1px solid #d5e3ec; border-left: 4px solid #0b75b8; border-radius: 8px; }
-.schedule-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-
-/* Patient */
-.reminder-item strong, .reminder-item span, .reminder-item small { display: block; }.reminder-item span { margin-top: 4px; color: #173a52; }.reminder-item small { margin-top: 6px; color: #62788a; }
-
-/* Admin */
-.analytics-kpis, .analytics-grid, .role-analytics, .doctor-availability-grid, .role-form, .account-form, .admin-account-form, .appointment-month-filter { display: grid; gap: 14px; }
-.analytics-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 0; }.analytics-kpis div, .analytics-panel, .role-analytics div { padding: 16px; box-shadow: none; }
-.analytics-grid, .role-analytics { grid-template-columns: repeat(2, minmax(0, 1fr)); }.analytics-list { display: grid; gap: 12px; }.analytics-row div:first-child { display: flex; justify-content: space-between; gap: 12px; }
-.bar-track { height: 10px; overflow: hidden; background: #e8f0f4; border-radius: 999px; }.bar-track span { display: block; height: 100%; min-width: 4px; background: #0b75b8; }
-.trend-chart { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); min-height: 180px; align-items: end; gap: 10px; }.trend-item { display: grid; gap: 7px; text-align: center; }
-.trend-bar { display: flex; height: 110px; align-items: end; padding: 0 8px; background: #e8f0f4; border-radius: 6px; }.trend-bar span { width: 100%; background: #0b75b8; border-radius: 4px 4px 0 0; }
-.doctor-availability-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 18px; }.doctor-availability-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px; box-shadow: none; }
-.doctor-availability-photo { display: grid; width: 76px; height: 76px; overflow: hidden; place-items: center; color: #fff; background: #0b75b8; border-radius: 10px; font-size: 26px; font-weight: 700; }.doctor-availability-photo img { width: 100%; height: 100%; object-fit: cover; }
-.doctor-availability-info { display: grid; gap: 12px; }.doctor-availability-heading, .doctor-availability-count { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.role-form { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; margin-top: 18px; }.account-form { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; margin-top: 18px; }.admin-account-form { margin: 18px 0 22px; padding: 16px; box-shadow: none; }
-.role-form label, .account-form label, .doctor-filter-form label { display: grid; gap: 6px; font-weight: 600; }.password-section { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; align-items: start; }.password-section > label { font-weight: 600; }.password-section > label:first-child, .password-section > .password-field:first-of-type, .password-section .password-rules { grid-column: 1; }.password-section > label:nth-of-type(2), .password-section > .password-field:last-child { grid-column: 2; }.password-section > label:first-child, .password-section > label:nth-of-type(2) { grid-row: 1; }.password-section > .password-field:first-of-type, .password-section > .password-field:last-child { grid-row: 2; }.password-section .password-rules { grid-row: 3; margin-bottom: 4px; }.appointment-month-filter { grid-template-columns: minmax(220px, 320px) auto; width: fit-content; max-width: 100%; margin: 18px 0; padding: 14px; box-shadow: none; }
-.availability-available { color: #11634f; background: #e5f7f2; }.availability-busy { color: #7a4a06; background: #fff2d5; }.availability-on-leave { color: #7c1f1f; background: #fde8e8; }
-
-.admin-create-footer { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: end; }.admin-photo-field small { color: #62788a; font-size: 13px; font-weight: 400; }.admin-create-footer button { min-width: 160px; }
-.appointment-detail-actions { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 24px; }.appointment-detail-actions form { margin-left: auto; }.appointment-month-filter { align-items: end; }.appointment-month-filter button { min-width: 132px; }.appointment-table th { white-space: nowrap; }.appointment-table td { vertical-align: middle; }
-.admin-doctor-thumbnail { display: block; width: 48px; height: 48px; margin-bottom: 6px; object-fit: cover; border: 1px solid #bedfeb; border-radius: 8px; }.profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }.profile-card, .profile-card .profile-section { background: #ffffff; border: 1px solid #d5e3ec; border-radius: 14px; }.profile-card .profile-section { min-height: 100%; }.book-appointment-card { min-height: 210px; padding: 32px; background: #e7f5ff; border-color: #9bcce6; }.book-appointment-card h3 { font-size: 26px; }.book-appointment-card p { font-size: 17px; }.book-now-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; margin-top: 12px; padding: 0 22px; color: #fff; background: #0b75b8; border-radius: 8px; font-weight: 700; }.book-now-button:hover { color: #fff; background: #075985; }.planner-day-disabled { cursor: not-allowed; opacity: .45; }
-.analytics-kpis div { display: grid; gap: 8px; }.analytics-kpis strong, .analytics-row strong, .trend-item strong, .doctor-availability-count strong, .role-analytics strong { font-variant-numeric: tabular-nums; line-height: 1; }.analytics-kpis strong, .role-analytics strong { font-size: 30px; }.analytics-row strong, .trend-item strong, .doctor-availability-count strong { min-width: 2ch; color: #0b75b8; font-size: 18px; text-align: right; }
-.trend-item { grid-template-rows: 110px 22px 18px; gap: 6px; align-items: center; }.trend-item strong { display: block; min-width: 0; font-size: 18px; text-align: center; }.trend-item small { color: #62788a; font-size: 13px; font-weight: 700; line-height: 1; text-align: center; }.role-analytics div { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 16px; }.role-analytics strong { min-width: 2ch; font-size: 22px; text-align: right; }.analytics-list > p { display: grid; min-height: 72px; margin: 0; place-items: center start; }
-
-@media (max-width: 860px) { .planner-layout, .role-form, .admin-account-form, .appointment-month-filter, .analytics-grid, .analytics-kpis, .password-section, .admin-create-footer, .profile-grid { grid-template-columns: 1fr; }.password-section > label, .password-section > .password-field, .password-section .password-rules { grid-column: 1 !important; grid-row: auto !important; }.admin-create-footer button { width: 100%; } }
-
-/* Account-setting panels share one uninterrupted surface. */
-.profile-card .profile-section {
-  min-height: 100%;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
+@media (max-width: 700px) {
+    #user-records .users-table,
+    #user-records .users-table tbody,
+    #user-records .users-table tr,
+    #user-records .users-table td {
+        display: block;
+        width: 100%;
+    }
+    #user-records .users-table thead {
+        display: none;
+    }
+    #user-records .users-table tr {
+        margin-bottom: 14px;
+        border: 1px solid #ddd;
+    }
+    #user-records .users-table td {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 10px;
+        border: 0;
+        border-bottom: 1px solid #ddd;
+    }
+    #user-records .users-table td::before {
+        color: #666;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    #user-records .users-table td:nth-child(1)::before {
+        content: "Name";
+    }
+    #user-records .users-table td:nth-child(2)::before {
+        content: "Email";
+    }
+    #user-records .users-table td:nth-child(3)::before {
+        content: "Role";
+    }
+    #user-records .users-table td:nth-child(4)::before {
+        content: "Doctor profile";
+    }
+    #user-records .users-table td:nth-child(5)::before {
+        content: "Doctor photo";
+    }
+    #user-records .users-table td:nth-child(6)::before {
+        content: "Actions";
+    }
+    #user-records .users-table .doctor-photo-cell,
+    #user-records .users-table .user-actions-cell {
+        width: 100%;
+    }
+    #user-records .account-actions {
+        justify-content: flex-start;
+    }
 }

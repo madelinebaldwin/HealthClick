@@ -20,11 +20,6 @@
         </div>
 
         <div class="summary-card">
-            <span>Pending Confirmation</span>
-            <strong>{{ $pendingAppointments }}</strong>
-        </div>
-
-        <div class="summary-card">
             <span>Checked In Today</span>
             <strong>{{ $checkedInToday }}</strong>
         </div>

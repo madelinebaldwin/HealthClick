@@ -5,7 +5,7 @@
 @endphp
 
 <div class="table-wrap">
-    <table class="users-table">
+    <table class="users-table appointment-table">
         <thead>
             <tr>
                 @if ($showPatient ?? false)
@@ -21,9 +21,9 @@
                     <th>Doctor Email</th>
                 @endif
 
-                <th>Date</th>
-                <th>Time</th>
-                <th>Status</th>
+                <th class="date-cell">Date</th>
+                <th class="time-cell">Time</th>
+                <th class="status-cell">Status</th>
 
                 @if ($showActions ?? false)
                     <th>Action</th>
@@ -55,16 +55,16 @@
                         <td>{{ $appointment->doctor?->user?->email ?? 'No email recorded' }}</td>
                     @endif
 
-                    <td>{{ $appointment->formatted_date }}</td>
-                    <td>{{ $appointment->formatted_time }}</td>
-                    <td>
+                    <td class="date-cell">{{ $appointment->formatted_date }}</td>
+                    <td class="time-cell">{{ $appointment->formatted_time }}</td>
+                    <td class="status-cell">
                         <span class="status-pill status-{{ strtolower($appointment->status) }}">
                             {{ $statusLabels[$appointment->status] ?? $appointment->status }}
                         </span>
                     </td>
 
                     @if ($showActions ?? false)
-                        <td>
+                        <td class="action-cell">
                             <form method="POST" action="{{ route('doctor.appointments.status.update', $appointment) }}" class="table-status-form">
                                 @csrf
                                 @method('PATCH')
@@ -83,23 +83,20 @@
                     @endif
 
                     @if ($showPatientActions ?? false)
-                        <td>
+                        <td class="action-cell">
                             @if ($appointment->status === 'Cancelled')
                                 <span class="muted-text">Cancelled</span>
                             @else
                                 <div class="patient-actions">
-                                    <form method="POST" action="{{ route('appointments.reschedule', $appointment) }}" class="reschedule-form">
+                                    <form method="POST" action="{{ route('appointments.reschedule', $appointment) }}" class="reschedule-form"
+                                        data-times-url="{{ route('appointments.reschedule-times', $appointment) }}">
                                         @csrf
                                         @method('PATCH')
 
                                         <input type="date" name="date" value="{{ $appointment->date }}" min="{{ now()->toDateString() }}" required>
 
-                                        <select name="time" required>
-                                            @foreach (($availableTimes ?? []) as $time)
-                                                <option value="{{ $time }}" @selected($appointment->formatted_time === $time)>
-                                                    {{ $time }}
-                                                </option>
-                                            @endforeach
+                                        <select name="time" aria-label="Available appointment time" required disabled>
+                                            <option value="">Loading available times…</option>
                                         </select>
 
                                         <button type="submit">Reschedule</button>
@@ -117,7 +114,7 @@
                     @endif
 
                     @if ($showStaffActions ?? false)
-                        <td>
+                        <td class="action-cell">
                             <div class="patient-actions">
                                 <form method="POST" action="{{ route('staff.appointments.status.update', $appointment) }}" class="table-status-form">
                                     @csrf

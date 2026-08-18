@@ -24,7 +24,7 @@
                 Create and manage your appointments
             </p>
 
-            <a class="book-now-button" href="{{ route('appointments.create') }}">
+            <a class="button" href="{{ route('appointments.create') }}">
                 Book Now
             </a>
        </div>

@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/appointment-booking.css') }}">
+@endpush
+
 @section('content')
     <h1>Doctor Dashboard</h1>
 
@@ -94,11 +98,15 @@
     @if (!$section || $section === 'schedule' || $section === 'upcoming')
         <div class="box schedule-planner" id="schedule-planner">
             @if ($section !== 'upcoming')
-                <h3>Schedule Planner</h3>
-                <p>Choose a date and time based on your availability </p>
+                <h3>Choose a date and time based on your availability</h3>
 
-                <div class="planner-layout">
-                    <div class="planner-calendar">
+                <form method="POST" action="{{ route('doctor.schedule-slots.update') }}" class="appointment-date-time-form">
+                    @csrf
+                    @method('PATCH')
+
+                    <input type="hidden" name="date" value="{{ $plannerDate->toDateString() }}">
+
+                    <div class="planner-calendar appointment-calendar schedule-calendar">
                         <div class="planner-month">
                             <strong>{{ $plannerMonth->format('F Y') }}</strong>
                         </div>
@@ -119,7 +127,7 @@
                                     <span class="planner-day planner-day-disabled"
                                         aria-disabled="true">{{ $calendarDate->day }}</span>
                                 @else
-                                    <a href="{{ route('doctor.dashboard', ['planner_date' => $calendarDate->toDateString()]) }}"
+                                    <a href="{{ route('doctor.schedule', ['planner_date' => $calendarDate->toDateString()]) }}"
                                         class="planner-day @if ($calendarDate->isSameDay($plannerDate)) active @endif @if ($calendarDate->isToday()) today @endif">
                                         {{ $calendarDate->day }}
                                     </a>
@@ -128,35 +136,28 @@
                         </div>
                     </div>
 
-                    <div class="planner-editor">
+                    <div class="planner-editor appointment-time-panel schedule-time-panel">
                         <h4>{{ $plannerDate->format('F d, Y') }}</h4>
 
-                        <form method="POST" action="{{ route('doctor.schedule-slots.update') }}">
-                            @csrf
-                            @method('PATCH')
-
-                            <input type="hidden" name="date" value="{{ $plannerDate->toDateString() }}">
-
-                            <div class="slot-list">
-                                @foreach ($plannerSlots as $slot)
-                                    <label class="slot-row">
-                                        <span>
-                                            <input type="checkbox" name="enabled_slots[]" value="{{ $slot['time'] }}"
-                                                @checked($slot['enabled'])>
-                                            {{ $slot['time'] }}
-                                        </span>
-
-                                    </label>
-                                @endforeach
-                            </div>
-
-                            <div class="planner-actions">
-                                <button type="submit" class="primary-action">Save</button>
-                                <a href="{{ route('doctor.dashboard') }}" class="secondary-action">Cancel</a>
-                            </div>
-                        </form>
+                        <div class="slot-list appointment-slot-list">
+                            @foreach ($plannerSlots as $slot)
+                                <label class="slot-row appointment-slot-row schedule-slot-row">
+                                    <span>
+                                        <input type="checkbox" name="enabled_slots[]" value="{{ $slot['time'] }}"
+                                            @checked($slot['enabled'])>
+                                        {{ $slot['time'] }}
+                                    </span>
+                                    <small>{{ $slot['enabled'] ? 'Available' : 'Unavailable' }}</small>
+                                </label>
+                            @endforeach
+                        </div>
                     </div>
-                </div>
+
+                    <div class="appointment-detail-actions align-right">
+                        <a href="{{ route('doctor.schedule') }}" class="secondary-action">Cancel</a>
+                        <button type="submit" class="primary-action">Save</button>
+                    </div>
+                </form>
             @endif
 
             @if (!$section || $section === 'upcoming')

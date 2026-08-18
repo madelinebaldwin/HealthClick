@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html>
-    
+
 <head>
     <title>Create Account</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="stylesheet" href="{{ asset('css/authentication.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/password-controls.css') }}">
 </head>
 
 <body>
@@ -51,17 +52,18 @@
                     Confirm Password
                 </label>
                 <div class="password-field">
-                    <input id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password" minlength="8" required>
+                    <input id="password_confirmation" type="password" name="password_confirmation"
+                        autocomplete="new-password" minlength="8" required>
                     <x-password-toggle target="password_confirmation" />
                 </div>
 
                 <div class="buttons">
 
-                    <a href="{{ route('home') }}" class="back">
+                    <a href="{{ route('home') }}" class="secondary-button">
                         Back
                     </a>
 
-                    <button type="submit" class="done">
+                    <button type="submit" class="button">
                         Done
                     </button>
                 </div>
@@ -70,4 +72,5 @@
     </div>
     <script src="{{ asset('js/password-checklist.js') }}"></script>
 </body>
+
 </html>

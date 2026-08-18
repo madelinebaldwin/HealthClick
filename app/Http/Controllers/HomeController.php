@@ -9,9 +9,7 @@ class HomeController extends Controller
     public function index(?string $section = null)
     {
         return view('home', [
-            'doctors' => Doctor::activeRegisteredDoctorUser()
-                ->orderBy('name')
-                ->get(),
+            'doctors' => Doctor::activeRegisteredDoctorUser()->orderBy('name')->get(),
             'section' => $section,
         ]);
     }

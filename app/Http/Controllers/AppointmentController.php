@@ -6,6 +6,7 @@ use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\DoctorScheduleSlot;
 use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -23,8 +24,6 @@ class AppointmentController extends Controller
         $request->validate([
             'agree' => ['required'],
         ]);
-
-        session(['appointment.agree' => true]);
 
         return redirect()->route('appointments.step2');
     }
@@ -70,7 +69,7 @@ class AppointmentController extends Controller
         }
 
         $calendarDates = collect(range(1, $calendarMonth->daysInMonth))
-            ->map(fn(int $day) => $calendarMonth->copy()->day($day));
+            ->map(fn (int $day) => $calendarMonth->copy()->day($day));
 
         return view('appointments.step3', [
             'availableTimes' => $selectedDate ? $this->availableTimesForDate($selectedDate) : collect(),
@@ -91,12 +90,7 @@ class AppointmentController extends Controller
             'time' => ['required', 'date_format:h:i A', Rule::in($availableTimes->all())],
         ]);
 
-        session([
-            'appointment.schedule' => [
-                'date' => $validated['date'],
-                'time' => $validated['time'],
-            ],
-        ]);
+        session(['appointment.schedule' => $validated]);
 
         return redirect()->route('appointments.step4');
     }
@@ -123,29 +117,23 @@ class AppointmentController extends Controller
             'doctor_id' => ['required', 'exists:doctors,id', Rule::in($availableDoctorIds)],
         ]);
 
-        session([
-            'appointment.doctor' => [
-                'doctor_id' => $validated['doctor_id'],
-            ],
-        ]);
+        session(['appointment.doctor' => $validated]);
 
         return redirect()->route('appointments.step5');
     }
 
     public function step5(): View|RedirectResponse
     {
-        $personal = session('appointment.personal');
-        $schedule = session('appointment.schedule');
-        $doctor = session('appointment.doctor');
+        $booking = $this->bookingData();
 
-        if (! $personal || ! $schedule || ! $doctor) {
+        if (! $booking) {
             return redirect()->route('appointments.step1');
         }
 
+        ['personal' => $personal, 'schedule' => $schedule, 'doctor' => $doctor] = $booking;
+
         if (! $this->doctorHasCapacity($doctor['doctor_id'], $schedule['date'], $schedule['time'])) {
-            return redirect()
-                ->route('appointments.step3', ['date' => $schedule['date']])
-                ->withErrors(['time' => 'This time slot is no longer available. Please choose another slot.']);
+            return $this->unavailableTime($schedule['date'], 'This time slot is no longer available. Please choose another slot.');
         }
 
         $selectedDoctor = Doctor::activeRegisteredDoctorUser()->findOrFail($doctor['doctor_id']);
@@ -155,18 +143,16 @@ class AppointmentController extends Controller
 
     public function confirm(): RedirectResponse
     {
-        $personal = session('appointment.personal');
-        $schedule = session('appointment.schedule');
-        $doctor = session('appointment.doctor');
+        $booking = $this->bookingData();
 
-        if (! $personal || ! $schedule || ! $doctor) {
+        if (! $booking) {
             return redirect()->route('appointments.step1');
         }
 
+        ['personal' => $personal, 'schedule' => $schedule, 'doctor' => $doctor] = $booking;
+
         if (! $this->doctorHasCapacity($doctor['doctor_id'], $schedule['date'], $schedule['time'])) {
-            return redirect()
-                ->route('appointments.step3', ['date' => $schedule['date']])
-                ->withErrors(['time' => 'This time slot was just booked. Please choose another slot.']);
+            return $this->unavailableTime($schedule['date'], 'This time slot was just booked. Please choose another slot.');
         }
 
         $appointment = Appointment::create([
@@ -178,7 +164,7 @@ class AppointmentController extends Controller
             'phone' => $personal['phone'],
             'email' => $personal['email'],
             'date' => $schedule['date'],
-            'time' => Carbon::createFromFormat('h:i A', $schedule['time'])->format('H:i:s'),
+            'time' => $this->databaseTime($schedule['time']),
             'remarks' => $personal['remarks'] ?? null,
             'status' => 'Approved',
         ]);
@@ -210,17 +196,32 @@ class AppointmentController extends Controller
             ->with('status', 'Appointment cancelled successfully.');
     }
 
+    public function rescheduleTimes(Request $request, Appointment $appointment): JsonResponse
+    {
+        $this->authorizePatientAppointment($appointment);
+
+        $validated = $request->validate([
+            'date' => ['required', 'date', 'after_or_equal:today'],
+        ]);
+
+        $times = $this->availableTimesForDoctor(
+            $appointment->doctor_id,
+            $validated['date'],
+            $appointment->id,
+        );
+
+        return response()->json(['times' => $times]);
+    }
+
     public function reschedule(Request $request, Appointment $appointment): RedirectResponse
     {
         $this->authorizePatientAppointment($appointment);
 
-        $availableTimes = collect(Appointment::AVAILABLE_TIMES)
-            ->filter(fn(string $time) => $this->doctorHasCapacity(
-                $appointment->doctor_id,
-                (string) $request->input('date'),
-                $time,
-                $appointment->id,
-            ));
+        $availableTimes = $this->availableTimesForDoctor(
+            $appointment->doctor_id,
+            (string) $request->input('date'),
+            $appointment->id,
+        );
 
         $validated = $request->validate([
             'date' => ['required', 'date', 'after_or_equal:today'],
@@ -235,7 +236,7 @@ class AppointmentController extends Controller
 
         $appointment->update([
             'date' => $validated['date'],
-            'time' => Carbon::createFromFormat('h:i A', $validated['time'])->format('H:i:s'),
+            'time' => $this->databaseTime($validated['time']),
             'status' => 'Approved',
         ]);
 
@@ -243,9 +244,25 @@ class AppointmentController extends Controller
             ->route('patient.dashboard')
             ->with('status', 'Appointment rescheduled and approved successfully.');
     }
+
     private function authorizePatientAppointment(Appointment $appointment): void
     {
         abort_if($appointment->user_id !== auth()->id(), 403);
+    }
+
+    private function bookingData(): ?array
+    {
+        $personal = session('appointment.personal');
+        $schedule = session('appointment.schedule');
+        $doctor = session('appointment.doctor');
+
+        return $personal && $schedule && $doctor ? compact('personal', 'schedule', 'doctor') : null;
+    }
+
+    private function unavailableTime(string $date, string $message): RedirectResponse
+    {
+        return redirect()->route('appointments.step3', ['date' => $date])
+            ->withErrors(['time' => $message]);
     }
 
     private function availableTimesForDate(?string $date)
@@ -261,11 +278,11 @@ class AppointmentController extends Controller
         }
 
         return collect(Appointment::AVAILABLE_TIMES)
-            ->filter(fn(string $time) => $this->isFutureAppointmentTime($date, $time))
-            ->filter(fn(string $time) => Doctor::query()
+            ->filter(fn (string $time) => $this->isFutureAppointmentTime($date, $time))
+            ->filter(fn (string $time) => Doctor::query()
                 ->activeRegisteredDoctorUser()
                 ->get()
-                ->contains(fn(Doctor $doctor) => $this->doctorHasCapacity($doctor->id, $date, $time)))
+                ->contains(fn (Doctor $doctor) => $this->doctorHasCapacity($doctor->id, $date, $time)))
             ->values();
     }
 
@@ -275,7 +292,14 @@ class AppointmentController extends Controller
             ->activeRegisteredDoctorUser()
             ->orderBy('name')
             ->get()
-            ->filter(fn(Doctor $doctor) => $this->doctorHasCapacity($doctor->id, $date, $time))
+            ->filter(fn (Doctor $doctor) => $this->doctorHasCapacity($doctor->id, $date, $time))
+            ->values();
+    }
+
+    private function availableTimesForDoctor(int $doctorId, string $date, ?int $ignoredAppointmentId = null)
+    {
+        return collect(Appointment::AVAILABLE_TIMES)
+            ->filter(fn (string $time) => $this->doctorHasCapacity($doctorId, $date, $time, $ignoredAppointmentId))
             ->values();
     }
 
@@ -289,7 +313,7 @@ class AppointmentController extends Controller
             return false;
         }
 
-        $databaseTime = Carbon::createFromFormat('h:i A', $time)->format('H:i:s');
+        $databaseTime = $this->databaseTime($time);
 
         $slot = DoctorScheduleSlot::where('doctor_id', $doctorId)
             ->whereDate('date', $date)
@@ -304,10 +328,15 @@ class AppointmentController extends Controller
             ->whereDate('date', $date)
             ->whereTime('time', $databaseTime)
             ->where('status', '!=', 'Cancelled')
-            ->when($ignoredAppointmentId, fn($query) => $query->where('id', '!=', $ignoredAppointmentId))
+            ->when($ignoredAppointmentId, fn ($query) => $query->where('id', '!=', $ignoredAppointmentId))
             ->count();
 
         return $bookedAppointments < ($slot?->max_patients ?? 1);
+    }
+
+    private function databaseTime(string $time): string
+    {
+        return Carbon::createFromFormat('h:i A', $time)->format('H:i:s');
     }
 
     private function isFutureAppointmentTime(?string $date, ?string $time): bool

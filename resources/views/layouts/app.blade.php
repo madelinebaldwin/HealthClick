@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <title>
-        HealthClick
+        HealthClick | Healthcare Appointment System
     </title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/password-controls.css') }}">
     @stack('styles')
 </head>
 
@@ -27,7 +28,7 @@
                     </div>
                 </aside>
 
-                <main class="dashboard-main">
+                <main class="dashboard-main" id="main-content">
                     @yield('content')
                 </main>
             </div>
@@ -43,16 +44,17 @@
                 </div>
             </div>
 
-            <main>
+            <main id="main-content">
                 @yield('content')
             </main>
         @endif
     @else
-        <main>
+        <main id="main-content">
             @yield('content')
         </main>
     @endauth
 
     <script src="{{ asset('js/password-checklist.js') }}"></script>
+    <script src="{{ asset('js/reschedule-slots.js') }}"></script>
 </body>
 </html>
